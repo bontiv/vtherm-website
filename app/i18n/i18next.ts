@@ -34,7 +34,6 @@ i18next
       convertDetectedLanguage: 'Iso15897',
     },
     preload: runsOnServerSide ? languages : [],
-    showSupportNotice: false,
     // backend: {
     //   projectId: '01b2e5e8-6243-47d1-b36f-963dbb8bcae3'
     // }
