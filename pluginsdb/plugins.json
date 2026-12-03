@@ -9,6 +9,15 @@
         "author": "jmcollin78"
     },
     {
+        "name": "Auto start and stop your heatpump device",
+        "description": "<p>Your climate device (heat pump, heater, cooling system…) keeps running until the Versatile Thermostat logic decides otherwise — even when the room is already at the setpoint. This plugin watches the temperature and stops the device when it has arrived, then lets Versatile Thermostat bring it back up normally when the room drifts from the target again.</p>\n<ul>\n<li><strong>Saves energy</strong> — every automatic stop avoids useless minutes of compressor or boiler work.</li>\n<li><strong>Fully automatic</strong> — no button to press: the plugin requests the stop itself.</li>\n<li><strong>You stay in control</strong> — each thermostat gets an auto-start/stop enable switch, an auto-start/stop stop mode select, an auto-start/stop detection level select and two parameter numbers, right in the dashboard. The unchanged VTherm UI card operates them exactly as before.</li>\n<li><strong>One global configuration</strong> covers all of your thermostats; per-thermostat parameter overrides are optional and never needed merely to enable a room.</li>\n<li><strong>Standalone</strong> — auto start/stop runs entirely as this plugin, with the Versatile Thermostat logic left untouched.</li>\n</ul>",
+        "certification": "official",
+        "type": "integration",
+        "family": "feature",
+        "slug": "jmcollin78/vtherm_auto_start_stop",
+        "author": "jmcollin78"
+    },
+    {
         "slug": "jmcollin78/versatile-thermostat-ui-card",
         "name": "Versatile Card UI",
         "description": "Versatile thermostat control dashboard card.",
@@ -29,6 +38,18 @@
         "slug": "bontiv/vtherm_quirks",
         "ha_domain": "vtherm_quirks",
         "author": "bontiv"
+    },
+    {
+        "name": "VTherm auto fan extended",
+        "description": "<p>For every over_climate VTherm exposing fan_modes, the plugin creates a set of configuration entities and, at each control cycle:</p>\n<ol>\n<li>Computes the temperature gap dtemp = target − current.\n2; Selects the underlying fan_mode whose activation threshold is the greatest one that is > 0 and ≤ |dtemp|, provided it is coherent with the current HVAC mode (heating/cooling/off).</li>\n<li>Otherwise it applies the configured rest fan_mode.</li>\n<li>The chosen fan_mode is only sent to the underlying when it actually changes.</li>\n</ol>\n<p>Each fan_mode gets its own user-configurable threshold (a threshold of 0 means the fan_mode never participates), so non-normalized fan_modes (e.g. on_low / on_high / auto_low / off) are supported out of the box.</p>",
+        "description_fr": "<p>Pour chaque VTherm over_climate exposant des fan_modes, le plugin crée un ensemble d'entités de configuration et, à chaque cycle de contrôle :</p>\n<ol>\n<li>Calcule l'écart de température dtemp = consigne − température courante.</li>\n<li>Sélectionne le fan_mode sous-jacent dont le seuil d'activation est le plus élevé parmi ceux > 0 et ≤ |dtemp|, à condition qu'il soit cohérent avec le mode HVAC courant (chauffage / refroidissement / arrêt).</li>\n<li>Sinon, applique le fan_mode de repos configuré.</li>\n<li>Le fan_mode choisi n'est envoyé au sous-jacent que lorsqu'il change réellement.</li>\n</ol>\n<p>Chaque fan_mode possède son propre seuil configurable par l'utilisateur (un seuil de 0 signifie que le fan_mode ne participe jamais), de sorte que les fan_modes non normalisés (par ex. on_low / on_high / auto_low / off) sont pris en charge nativement.</p>",
+        "description_de": "<p>Für jedes over_climate-VTherm, das fan_modes bereitstellt, erstellt das Plugin eine Reihe von Konfigurations-Entitäten und führt bei jedem Regelzyklus Folgendes aus:</p>\n<ol>\n<li>Berechnet die Temperaturdifferenz dtemp = Sollwert − Istwert.</li>\n<li>Wählt den zugrunde liegenden fan_mode mit dem höchsten Aktivierungsschwellenwert, der > 0 und ≤ |dtemp| ist, sofern er zum aktuellen HVAC-Modus passt (Heizen / Kühlen / Aus).</li>\n<li>Wendet andernfalls den konfigurierten Ruhe-fan_mode an.</li>\n<li>Sendet den gewählten fan_mode nur dann an die zugrunde liegende Entität, wenn er sich tatsächlich ändert.</li>\n</ol>\n<p>Jeder fan_mode erhält einen eigenen, vom Nutzer konfigurierbaren Schwellenwert (ein Schwellenwert von 0 bedeutet, dass der fan_mode nie beteiligt ist), sodass nicht normalisierte fan_modes (z. B. on_low / on_high / auto_low / off) ohne Weiteres unterstützt werden.</p>",
+        "certification": "official",
+        "type": "integration",
+        "family": "feature",
+        "slug": "jmcollin78/vtherm_auto_fan_extended",
+        "ha_domain": "vtherm_auto_fan_extended",
+        "author": "jmcollin78"
     },
     {
         "name": "VTherm climate replication",
@@ -148,15 +169,6 @@
         "family": "device-helper"
     },
     {
-        "name": "Auto start and stop your heatpump device",
-        "description": "<p>Your climate device (heat pump, heater, cooling system…) keeps running until the Versatile Thermostat logic decides otherwise — even when the room is already at the setpoint. This plugin watches the temperature and stops the device when it has arrived, then lets Versatile Thermostat bring it back up normally when the room drifts from the target again.</p>\n<ul>\n<li><strong>Saves energy</strong> — every automatic stop avoids useless minutes of compressor or boiler work.</li>\n<li><strong>Fully automatic</strong> — no button to press: the plugin requests the stop itself.</li>\n<li><strong>You stay in control</strong> — each thermostat gets an auto-start/stop enable switch, an auto-start/stop stop mode select, an auto-start/stop detection level select and two parameter numbers, right in the dashboard. The unchanged VTherm UI card operates them exactly as before.</li>\n<li><strong>One global configuration</strong> covers all of your thermostats; per-thermostat parameter overrides are optional and never needed merely to enable a room.</li>\n<li><strong>Standalone</strong> — auto start/stop runs entirely as this plugin, with the Versatile Thermostat logic left untouched.</li>\n</ul>",
-        "certification": "community",
-        "type": "integration",
-        "family": "feature",
-        "slug": "jmcollin78/vtherm_auto_start_stop",
-        "author": "jmcollin78"
-    },
-    {
         "name": "Gentle Start",
         "description": "<p>For every <code>over_climate</code> VTherm it is attached to, the plugin ramps the setpoint sent to the unit on each switch-on:</p>\n<ol>\n<li>At switch-on it sends a start setpoint of the room temperature plus (heating) or minus (cooling) a configurable offset, before the unit leaves OFF.</li>\n<li>At each regulation cycle it raises or lowers the setpoint by at most a configurable maximum step, never beyond the regulated temperature of the thermostat.</li>\n<li>A slope guard uses the temperature slope of the room to hold the ramp back when the room is already warming quickly.</li>\n<li>It publishes a <code>gentle_start</code> attribute on the thermostat and an adjustment sensor.</li>\n</ol>\n<p>This avoids the unit running at full power when it starts, which suits inverter heat pumps, and keeps the number of cloud API calls predictable. Requires Versatile Thermostat 10.6.4 or later and <code>vtherm_api</code>.</p>",
         "description_fr": "<p>Pour chaque VTherm <code>over_climate</code> auquel il est rattaché, le plugin fait monter progressivement la consigne envoyée à l'appareil à chaque mise en route :</p>\n<ol>\n<li>À la mise en route, il envoie une consigne de départ égale à la température de la pièce plus (chauffage) ou moins (refroidissement) un offset configurable, avant que l'appareil ne quitte l'état OFF.</li>\n<li>À chaque cycle de régulation, il augmente ou diminue la consigne d'au plus un pas maximum configurable, sans jamais dépasser la température régulée du thermostat.</li>\n<li>Un garde-fou de pente utilise la pente de température de la pièce pour retenir la rampe lorsque la pièce se réchauffe déjà rapidement.</li>\n<li>Il publie un attribut <code>gentle_start</code> sur le thermostat et un capteur d'ajustement.</li>\n</ol>\n<p>Cela évite à l'appareil de tourner à pleine puissance au démarrage, ce qui convient aux pompes à chaleur inverter, et rend le nombre d'appels API cloud prévisible. Nécessite Versatile Thermostat 10.6.4 ou plus récent et <code>vtherm_api</code>.</p>",
@@ -212,18 +224,6 @@
         "family": "interface",
         "slug": "kaaribou/climate-card-holm",
         "author": "kaaribou"
-    },
-    {
-        "name": "VTherm auto fan extended",
-        "description": "<p>For every over_climate VTherm exposing fan_modes, the plugin creates a set of configuration entities and, at each control cycle:</p>\n<ol>\n<li>Computes the temperature gap dtemp = target − current.\n2; Selects the underlying fan_mode whose activation threshold is the greatest one that is > 0 and ≤ |dtemp|, provided it is coherent with the current HVAC mode (heating/cooling/off).</li>\n<li>Otherwise it applies the configured rest fan_mode.</li>\n<li>The chosen fan_mode is only sent to the underlying when it actually changes.</li>\n</ol>\n<p>Each fan_mode gets its own user-configurable threshold (a threshold of 0 means the fan_mode never participates), so non-normalized fan_modes (e.g. on_low / on_high / auto_low / off) are supported out of the box.</p>",
-        "description_fr": "<p>Pour chaque VTherm over_climate exposant des fan_modes, le plugin crée un ensemble d'entités de configuration et, à chaque cycle de contrôle :</p>\n<ol>\n<li>Calcule l'écart de température dtemp = consigne − température courante.</li>\n<li>Sélectionne le fan_mode sous-jacent dont le seuil d'activation est le plus élevé parmi ceux > 0 et ≤ |dtemp|, à condition qu'il soit cohérent avec le mode HVAC courant (chauffage / refroidissement / arrêt).</li>\n<li>Sinon, applique le fan_mode de repos configuré.</li>\n<li>Le fan_mode choisi n'est envoyé au sous-jacent que lorsqu'il change réellement.</li>\n</ol>\n<p>Chaque fan_mode possède son propre seuil configurable par l'utilisateur (un seuil de 0 signifie que le fan_mode ne participe jamais), de sorte que les fan_modes non normalisés (par ex. on_low / on_high / auto_low / off) sont pris en charge nativement.</p>",
-        "description_de": "<p>Für jedes over_climate-VTherm, das fan_modes bereitstellt, erstellt das Plugin eine Reihe von Konfigurations-Entitäten und führt bei jedem Regelzyklus Folgendes aus:</p>\n<ol>\n<li>Berechnet die Temperaturdifferenz dtemp = Sollwert − Istwert.</li>\n<li>Wählt den zugrunde liegenden fan_mode mit dem höchsten Aktivierungsschwellenwert, der > 0 und ≤ |dtemp| ist, sofern er zum aktuellen HVAC-Modus passt (Heizen / Kühlen / Aus).</li>\n<li>Wendet andernfalls den konfigurierten Ruhe-fan_mode an.</li>\n<li>Sendet den gewählten fan_mode nur dann an die zugrunde liegende Entität, wenn er sich tatsächlich ändert.</li>\n</ol>\n<p>Jeder fan_mode erhält einen eigenen, vom Nutzer konfigurierbaren Schwellenwert (ein Schwellenwert von 0 bedeutet, dass der fan_mode nie beteiligt ist), sodass nicht normalisierte fan_modes (z. B. on_low / on_high / auto_low / off) ohne Weiteres unterstützt werden.</p>",
-        "certification": "community",
-        "type": "integration",
-        "family": "feature",
-        "slug": "jmcollin78/vtherm_auto_fan_extended",
-        "ha_domain": "vtherm_auto_fan_extended",
-        "author": "jmcollin78"
     },
     {
         "name": "VTherm Hysteresis",
