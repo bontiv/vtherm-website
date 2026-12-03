@@ -43,6 +43,18 @@
         "family": "device-helper"
     },
     {
+        "name": "VTherm Dashboard",
+        "description": "<p>A Home Assistant dashboard to monitor and configure Versatile Thermostat. It provides an overview of the home, live thermostat status, configuration pages and a catalog of add-ons, with support for additional dashboard plugins.</p>",
+        "description_fr": "<p>Un tableau de bord Home Assistant pour suivre et configurer Versatile Thermostat. Il propose une vue d'ensemble du logement, l'état des thermostats en direct, des pages de configuration et un catalogue de compléments, avec la prise en charge de plugins supplémentaires.</p>",
+        "description_de": "<p>Ein Home-Assistant-Dashboard zur Überwachung und Konfiguration von Versatile Thermostat. Es bietet eine Übersicht des Zuhauses, den aktuellen Status der Thermostate, Konfigurationsseiten und einen Katalog von Erweiterungen sowie Unterstützung für zusätzliche Dashboard-Plugins.</p>",
+        "certification": "official",
+        "type": "integration",
+        "family": "interface",
+        "slug": "bontiv/vtherm_dashboard",
+        "ha_domain": "vtherm_dashboard",
+        "author": "bontiv"
+    },
+    {
         "name": "VTherm Heating Failure Detection",
         "description": "<p>Home Assistant plugin for heating and cooling failure detection with Versatile Thermostat.</p><p>It monitors how temperature responds to commands from the thermostat's proportional algorithm. When an abnormal condition persists, it publishes a Versatile Thermostat-compatible event and exposes a binary sensor for automations.</p>",
         "description_fr": "<p>Plugin Home Assistant de détection des défaillances de chauffage et de refroidissement avec Versatile Thermostat.</p><p>Il surveille la réponse de la température aux commandes de l'algorithme proportionnel du thermostat. Lorsqu'une condition anormale persiste, il publie un événement compatible Versatile Thermostat et expose un capteur binaire pour vos automatisations.</p>",
