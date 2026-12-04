@@ -10,6 +10,14 @@ on:
             - .*/**
             - '*.md'
 
+    # Daily republish at 14:15 French time.
+    # Cron is in UTC: 13:15 UTC = 14:15 CET (winter, UTC+1).
+    # During summer time (CEST, UTC+2) this runs at 15:15 French time.
+    # Scheduled runs always start from the default branch (`latest`),
+    # so the build below explicitly checks out `stable`.
+    schedule:
+        - cron: "15 13 * * *"
+
     # Allows you to run this workflow manually from the Actions tab
     workflow_dispatch:
 
@@ -33,6 +41,9 @@ jobs:
         steps:
             - name: Checkout
               uses: actions/checkout@v4
+              with:
+                  # Scheduled runs are triggered on the default branch: build `stable` instead.
+                  ref: ${{ github.event_name == 'schedule' && 'stable' || github.ref }}
 
             - name: Config package manager
               id: config-package-manager
@@ -90,7 +101,7 @@ jobs:
     deploy:
         runs-on: ubuntu-latest
         needs: build_production
-        if: github.ref == 'refs/heads/stable'
+        if: github.ref == 'refs/heads/stable' || github.event_name == 'schedule'
         environment:
             name: production
             url: https://www.versatile-thermostat.org
